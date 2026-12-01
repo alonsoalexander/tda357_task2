@@ -1,6 +1,16 @@
 /*DROP SCHEMA public CASCADE;
 CREATE SCHEMA public;*/
 
+CREATE TABLE Departments (
+    name TEXT PRIMARY KEY,
+    abbreviation TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE Programs (
+    name TEXT PRIMARY KEY,
+    code TEXT NOT NULL
+);
+
 CREATE TABLE Students (
     idnr CHAR(10) PRIMARY KEY CHECK (LENGTH(idnr) = 10),
     name TEXT NOT NULL, 
@@ -89,14 +99,6 @@ CREATE TABLE WaitingList(
     PRIMARY KEY(student, course)
 );
 
-CREATE TABLE Departments (
-    name TEXT PRIMARY KEY,
-    abbreviation TEXT NOT NULL UNIQUE
-);
 
-CREATE TABLE Programs (
-    name TEXT PRIMARY KEY,
-    code TEXT NOT NULL
-);
 
 -- psql -f runsetup.sql postgres

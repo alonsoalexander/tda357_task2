@@ -2,15 +2,16 @@
 CREATE SCHEMA public;*/
 
 CREATE TABLE Students (
-    idnr CHAR(10) PRIMARY KEY CHECK (idnr ~ '^[0-9]{10}$'),
-    name TEXT NOT NULL,
-    login TEXT NOT NULL,
-    program TEXT NOT NULL
+    idnr CHAR(10) PRIMARY KEY CHECK (LENGTH(idnr) = 10),
+    name TEXT NOT NULL, 
+    login TEXT NOT NULL UNIQUE ,
+    program TEXT NOT NULL REFERENCES Programs(name),
+    UNIQUE (idnr, program) 
 );
 
 CREATE TABLE Branches (
     name TEXT,
-    program TEXT,
+    program TEXT REFERENCES Programs(name),
     PRIMARY KEY (name, program)
 );
 
@@ -18,7 +19,7 @@ CREATE TABLE Courses (
     code TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     credits FLOAT NOT NULL CHECK (credits >= 0),
-    department TEXT NOT NULL
+    department TEXT NOT NULL REFERENCES Departments(name)
 );
 
 CREATE TABLE LimitedCourses (
@@ -27,10 +28,11 @@ CREATE TABLE LimitedCourses (
 );
 
 CREATE TABLE StudentBranches (
-    student TEXT REFERENCES Students(idnr) PRIMARY KEY,
+    student TEXT PRIMARY KEY,
     branch TEXT NOT NULL,
     program TEXT NOT NULL,
-    FOREIGN KEY (branch, program) REFERENCES Branches(name, program)
+    FOREIGN KEY (branch, program) REFERENCES Branches(name, program),
+    FOREIGN KEY (student, program) REFERENCES Students(idnr, program)
 );
 
 CREATE TABLE Classifications (
@@ -45,7 +47,7 @@ CREATE TABLE Classified (
 
 CREATE TABLE MandatoryProgram (
     course TEXT REFERENCES Courses(code),
-    program TEXT,
+    program TEXT REFERENCES Programs(name),
     PRIMARY KEY(course, program)
 );
 
@@ -68,24 +70,33 @@ CREATE TABLE RecommendedBranch(
 );
 
 CREATE TABLE Registered(
-    student TEXT REFERENCES Students(idnr),
+    student CHAR(10) REFERENCES Students(idnr),
     course TEXT REFERENCES Courses(code),
     PRIMARY KEY(student, course)
 );
 
 CREATE TABLE Taken(
-    student TEXT REFERENCES Students(idnr),
+    student CHAR(10) REFERENCES Students(idnr),
     course TEXT REFERENCES Courses(code),
     grade TEXT NOT NULL CHECK (grade IN ('3','4','5','U')),
     PRIMARY KEY (student, course)
 );
 
 CREATE TABLE WaitingList(
-    student TEXT REFERENCES Students(idnr),
+    student CHAR(10) REFERENCES Students(idnr),
     course TEXT REFERENCES Limitedcourses(code),
     position INT NOT NULL CHECK (position >= 1),
     PRIMARY KEY(student, course)
 );
 
+CREATE TABLE Departments (
+    name TEXT PRIMARY KEY,
+    abbreviation TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE Programs (
+    name TEXT PRIMARY KEY,
+    code TEXT NOT NULL
+);
 
 -- psql -f runsetup.sql postgres

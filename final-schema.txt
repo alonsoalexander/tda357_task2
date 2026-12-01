@@ -1,2 +1,75 @@
 -- This file will have your final schema. It should be based on ER-schema but extended with unique constraints and an additional fix. 
 
+Students (idnr, name, login, program)
+	program -> Programs.name
+
+Branches (name, program)a
+	program -> Programs.name
+
+Courses (code, name, credits, department)
+	department -> Departments.name
+
+LimitedCourses (code, capacity)
+	code -> Courses.code
+
+StudentBranches(student, branch, program)
+	student -> Students.idnr
+	(branch, program) -> Branches.(name,program)
+
+Classifications(name)
+
+Classified (course, classification)
+	course -> Courses.code
+	classification -> Classifications.name 
+
+MandatoryProgram (course, program)
+	course -> Courses.code
+	program -> Programs.name
+
+MandatoryBranch (course, branch, program)
+	course -> Courses.code
+	branch -> Branches.name
+	program -> Programs.name
+
+RecommendedBranch (courses, branch, program)
+	Course -> Courses.code
+	(branch, program) -> Branches.(name, program)
+
+Registered (student, course)
+	student -> Students.idnr
+	course -> Courses.code
+
+Taken (student, course, grade)
+	student -> Students.idnr
+	course -> Courses.code 
+
+WaitingList(student, course, position)
+	student -> Students.idnr
+	course -> LimitedCourses.code
+
+NEW:
+
+Departments (departmentName, D2(studentIdnr, programAbbreviation, 
+ courseCode, courseName, 
+ classification, grade, position))
+
+Gives (department, course)
+	deparment -> Departments.name
+	course -> Courses.code
+	
+
+Hosts (department, program)
+	department -> Departments.name
+	program -> Programs.name
+
+Attends (student, program)
+	student -> Students.idnr
+	program -> Programs.name
+	
+
+Requires (course, requires)
+	course -> Courses.code
+	requires -> Courses.code
+Programs (name, code)
+	
+

@@ -40,6 +40,7 @@ Departments(_departmentName_, departmentAbbreviation)
 Courses(_courseCode_, courseName, credits, departmentName, capacity)
 Taken(_studentIdnr_, _courseCode_, grade)
 WaitingList(_studentIdnr_, _courseCode_, position)
+Classified(_courseCode_, _classification_)
 
 Final domain:
 Remainder(_studentIdnr_, _courseCode_, _classification_)

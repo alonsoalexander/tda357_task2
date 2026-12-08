@@ -19,8 +19,7 @@ departmentAbbreviation -> departmentName -
 
 courseCode -> courseName
 courseCode -> credits
-courseCode -> departmentName -
-courseCode -> departmentAbbreviation -
+courseCode -> departmentName 
 courseCode -> capacity
 
 studentIdnr courseCode -> grade

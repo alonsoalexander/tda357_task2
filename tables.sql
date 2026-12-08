@@ -88,6 +88,7 @@ CREATE TABLE Registered(
 CREATE TABLE Taken(
     student CHAR(10) REFERENCES Students(idnr),
     course TEXT REFERENCES Courses(code),
+    courseName TEXT,
     grade TEXT NOT NULL CHECK (grade IN ('3','4','5','U')),
     PRIMARY KEY (student, course)
 );

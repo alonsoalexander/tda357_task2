@@ -14,6 +14,8 @@ studentIdnr -> login
 studentIdnr -> programName
 studentIdnr -> branchName
 
+login -> studentIdnr
+
 departmentName -> departmentAbbreviation
 departmentAbbreviation -> departmentName -
 
@@ -24,6 +26,8 @@ courseCode -> capacity
 
 studentIdnr courseCode -> grade
 studentIdnr courseCode -> position
+
+postion coursecode -> studentIdnr
 
 programName -> programAbbreviation
 

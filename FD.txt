@@ -25,11 +25,6 @@ courseCode -> capacity
 studentIdnr courseCode -> grade
 studentIdnr courseCode -> position
 
-branchName -> programName
-branchName -> programAbbreviation
-branchName -> departmentName
-branchName -> departmentAbbreviation
-
 programName -> programAbbreviation
 
 -- b) BCNF schema --

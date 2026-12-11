@@ -34,6 +34,7 @@ programName -> programAbbreviation
 -- b) BCNF schema --
 
 #REMOVE THIS LINE AND REPLACE IT WITH A SCHEMA IN BCNF (use _underscore_ to mark keys, like in the ER-schema)
+
 Programs(_programName_, programAbbreviation)
 Students(_studentIdnr_, studentName, login, programName, branchName)
 Departments(_departmentName_, departmentAbbreviation)

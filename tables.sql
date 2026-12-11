@@ -96,7 +96,8 @@ CREATE TABLE WaitingList(
     student CHAR(10) REFERENCES Students(idnr),
     course TEXT REFERENCES Limitedcourses(code),
     position INT NOT NULL CHECK (position >= 1),
-    PRIMARY KEY(student, course)
+    PRIMARY KEY(student, course),
+    UNIQUE (course, position)
 );
 
 
